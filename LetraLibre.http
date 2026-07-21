@@ -1,0 +1,6 @@
+@LetraLibre_HostAddress = http://localhost:5168
+
+GET {{LetraLibre_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
