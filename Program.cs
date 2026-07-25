@@ -1,4 +1,5 @@
 using LetraLibre.Database;
+using LetraLibre.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -7,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container
 builder.Services.AddDbContext<AppDbContext>(options => 
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+//Registro del servicio de libros -- Darlan Mejia
+builder.Services.AddTransient<ILibroService, LibroService>();
 
 
 builder.Services.AddOpenApi();
@@ -23,6 +27,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseCors("CorsPolicy");
+//app.UseCors("CorsPolicy"); // TODO: Darlan - configurar CORS
 app.MapControllers();
 app.Run();
