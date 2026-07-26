@@ -1,0 +1,30 @@
+info:
+  name: Crear Libro
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{LETRA_LIBRE}}libros"
+  body:
+    type: json
+    data: |-
+      {
+        "titulo": "El Principito",
+        "autor": "Antoine de Saint-Exupéry",
+        "isbn": "9788478887194",
+        "editorial": "Salamandra",
+        "categoria": "Literatura Infantil y Juvenil / Novela Corta",
+        "fechaPublicacion": "2001-09-01",
+        "precio": 350,
+        "stock": 10,
+        "descripcion": "Un piloto varado en el desierto del Sahara se encuentra con un pequeño príncipe que viene de otro planeta. A través de sus conversaciones, el niño revela una perspectiva poética y sabia sobre la vida, el amor, la amistad y la naturaleza humana, cuestionando la forma en que los adultos ven el mundo.",
+        "imagenUrl": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
