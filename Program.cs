@@ -11,6 +11,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 //Registro del servicio de libros -- Darlan Mejia
 builder.Services.AddTransient<ILibroService, LibroService>();
+// Registro del servicio de pagos -- Stanly
+builder.Services.AddScoped<IPagoService, PagoServiceStripe>();
 
 
 builder.Services.AddOpenApi();
