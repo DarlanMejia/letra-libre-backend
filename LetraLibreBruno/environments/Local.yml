@@ -1,0 +1,8 @@
+name: Local
+variables:
+  - name: LETRA_LIBRE
+    value: http://localhost:5168/api/
+  - name: PEDIDO_ID
+    value: ""
+  - name: SESSION_ID
+    value: ""

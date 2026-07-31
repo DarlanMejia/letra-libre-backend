@@ -1,0 +1,23 @@
+info:
+  name: Crear Sesion de Pago
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{LETRA_LIBRE}}pagos/crear-sesion"
+  body:
+    type: json
+    data: |-
+      {
+        "pedidoId": "{{PEDIDO_ID}}",
+        "urlExito": "http://localhost:5173/pago-exitoso",
+        "urlCancelacion": "http://localhost:5173/pago-cancelado"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

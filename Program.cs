@@ -9,9 +9,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options => 
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-//Registro del servicio de libros -- Darlan Mejia
+// Registro del servicio de libros -- Darlan Mejia
 builder.Services.AddTransient<ILibroService, LibroService>();
+
+// Registro del servicio de pedidos -- Derick
 builder.Services.AddTransient<IPedidoService, PedidoService>();
+
+// Registro del servicio de pagos -- Stanly
+builder.Services.AddScoped<IPagoService, PagoServiceStripe>();
 
 builder.Services.AddOpenApi();
 
