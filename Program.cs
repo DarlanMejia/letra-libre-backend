@@ -11,7 +11,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 //Registro del servicio de libros -- Darlan Mejia
 builder.Services.AddTransient<ILibroService, LibroService>();
-
+builder.Services.AddTransient<IPedidoService, PedidoService>();
 
 builder.Services.AddOpenApi();
 
