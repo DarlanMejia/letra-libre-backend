@@ -11,7 +11,7 @@ namespace LetraLibre.Services
 {
     public class PagoServiceStripe : IPagoService
     {
-        private const string MONEDA = "usd";
+        private const string MONEDA = "hnl";
         private const int MINUTOS_EXPIRACION = 30;
 
         private readonly AppDbContext _context;
