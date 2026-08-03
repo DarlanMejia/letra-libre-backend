@@ -38,6 +38,10 @@ builder.Services.AddControllers();
 
 var app = builder.Build();
 
+// Aplica las migraciones y agrega los libros iniciales
+// que todavía no existan en la base de datos.
+await DatabaseSeeder.SeedAsync(app.Services);
+
 // OpenAPI y Scalar solamente durante desarrollo.
 if (app.Environment.IsDevelopment())
 {
